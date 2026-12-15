@@ -1,0 +1,31 @@
+TYPES OF INTERFACES:-
+
+1. Normal Interface:
+-> When have a interface with 2 or more methods 
+Interface Abc
+{
+    void show();
+    void config();
+}
+
+2. Functional Interface:
+-> It only allows Single Abstract Method in a interface
+interface Abc
+{
+    void show();
+}
+
+3. Marker Interface:
+-> When have a interface with no methods in it 
+-> why blank interface - to update something in compiler
+serialization - In heap memory have objects with 3 variables with values , if want to save it in hard disk then destroy object called serialization 
+deserialization -  Hard disk to heap memory
+EX:
+if we play a game , you want to save the game , it takes 4 to 5 gb in ram but when save it it takes less kb right
+if we restart the game we get default values ,when want actual values(resume game - load current stacks) called deserialization
+not every objects allow to do this ,we have to give the permission it can be done by create a class and use marker interface 
+have lot of marker interfaces in java ex seriable marker interface etc
+interface Abc
+{
+
+}

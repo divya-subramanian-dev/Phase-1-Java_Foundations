@@ -1,0 +1,60 @@
+Object Oriented Programming - everything in java is object
+
+OBJECT :- 
+Everything in world is a object ex : pen , waterbottlle , even human is object in programming
+Object have properties(fields) and behavoiurs(methods)
+Properties are ex: human have hands , legs , eyes , ears - these are mention as variables in programming
+behaviours are ex: hear , talk , take , walk , see - these are mentions as methods in programming
+
+WHO CREATE OBJECT :-
+JVM create a object in java , we tell how to create a object like take these values, 
+these datatype , these name by using these properties create a object
+
+CLASS :- 
+class is a blueprint to create a object , where we mention how to create a object
+Example:
+I ask a carpenter to create a table(object) to keep laptop 
+to create table , i want to tell what dimension ,what model ,what color - these are properties of object 
+these designs are present in class(mention properties,behaviour of ob a ject in class) -it acts as blueprint for carpenter(who create a object)
+
+MODULES :-
+IN a object 
+Ex: car have wheels,engine ,seats these are properties, for each properties have a behaviour 
+these properties are indivual right there are separate not common one so they are called as MODULES
+in programming, we modulialize the properties by using class 
+create separate class for wheels , onr for engine , one for seats right
+IN that class have data and behaviours , data is variables with values , behaviour is method action of that wheels,engineor seats of car right 
+
+FIELDS :-
+fields are also called as variables
+Object properties are mentioned as variables
+variables passed while call methods called arguments
+variables passed to method declaration called parameters
+variables defined inside method called local variables - that have only access within that method ,outside that method not able to access it
+variables defined inside class outside method called instance variable - that is global variable accesed everywhere in that class
+
+METHODS :-
+Methods is called whenever required whereever required ,but wriiten once. when it is called it return a result
+if execute the method want to call by method name 
+method is called by using object ex object_refvariable.methodname()
+if use void return type in method declaration no need to retuen any value while call method , if use anyother types ,must return value as result 
+while call method
+Method overloading - create multiple methods with same but with different number of parameters and different data type of parameters
+
+HOW TO CREATE OBJECT :-
+calcualtor calc = new calcualtor();
+here,
+calacualtor is a type , this is class name but while creating object ,this consider as reference type likewise define variable we use 
+int num = 20; inthis int is primitive type , num is primitivevariable 
+but in object creation 
+calcualtor - is reference type
+calc  - is reference variable
+new - now reference is done to create a object we want a space in memory for that we use "new" keyword mention JVM i want space
+calcualtor() - this mentions how much space take for that object in memory
+
+PASSING A VALUE :-
+EX: my manger ask to add 2 numbers to me , here my 1st question is what values to add right so , we want to pass values while calling methods(called arguments),
+then methods accept that values through parameters.then use that vallues for calacualtion of addition.
+
+PASSING A REFERENCE :-
+

@@ -1,0 +1,41 @@
+ERRORS:-
+
+1. Compile time Errors - syntax errors in code
+EX:
+public class Demo
+{
+    public static void main(String args[])
+    {
+        System.out.Println("");
+    }
+}
+compiler shows error method Println() cannot find symbol right , this is useful to chnage the 
+captile P to small p now code works these are syntactical error or Compile time error
+
+2. Runtime Errors
+- No issues in compile time and logical but some errors occurs
+EX:
+-> if i have a application that find the files  with .cpp extension present in disk 
+-> yesterday application perfectly works because .cpp file present in disk
+-> today by mistake,i deleted the .cpp file in that disk
+-> Now that application shows error , .cpp file not found called Runtime Errors
+
+3. Logical Errors 
+- if we write addition code , 
+- when no compile time and runtime erros comes
+- we expect 5+4 result should be 9 but result is 4 
+- when expected result not comes that is logical errors or bugs
+- solve it by testing the code then solve bugs
+
+EXCEPTIONS:-
+
+-> if we use calculator that stops in between  itsok we reopen it and use it
+-> when we play a game battle very important,in that time game crashes
+-> it causes big problem right 
+-> These runtime erros called Exceptions
+-> we not able to stop the errors because that happens
+-> We can handle the runtime errors called Exception Handling
+EX:
+-> before start to open a file 
+-> check that .cpp file really exist in disk or not
+-> then open a file , it not crashes application

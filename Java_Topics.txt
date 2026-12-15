@@ -1,0 +1,63 @@
+CORE JAVA CONCEPTS:-
+1.  Print Hello 
+2.  Variables
+3.  Datatypes
+4.  Literals
+5.  Type Casting
+6.  Operators
+7.  Conditional Statements
+8.  Loops
+9.  Java Architecture
+10. Object oriented programming - Object, Class, Methods, Fields
+11. Method Overloading
+12. JVM Memory spaces
+13. Array 
+14. Strings
+15. Encapsulation
+16. This keyword
+17. Constructor
+18. static keyword - variable,method,block,class loader
+19. Naming convention
+20. Anonymous object creation
+21. Inheritance
+22. Super method , this method
+23. Method Overriding
+24. Packages
+25. Access Modifier
+26. Polymorphism
+27. Dynamic Method Dispatch
+28. Final keyword
+29. Object Class
+30. Downcasting and Upcasting
+31. Wrapper Class
+32. Abstract Keyword 
+33. Inner Class
+34. Anonymous Inner Class
+35. Interface - abstraction
+36. Interface - multiple Inheritance
+37. Need of Interface and abstract class
+38. Enumeration 
+39. Annotations 
+40. Types of Interfaces 
+41. Functional Interface
+42. Lambda Expression
+43. Types of Errors
+44. Statements
+45. Exception Handling 
+46. User Input - system.out,system.in,inputsream,bufferedreader,scanner class
+47. Finally , trywith resources
+48. Threads
+49. Race Condition - mutation ,threads , synchronized
+50. States of thread 
+51. Collection Framework - list,queue,set,map,comparator,comparable
+52. StreamAPI - stream,parallelStream,Optional Class,Method refernce ,Constructor Reference
+53. Local Variable Type Inference(LVTI) - java10
+54. Sealed Class
+55. Record Class
+56. Generics
+57. Immutable class creation
+58. serializable ,Deserializable,Externalizable
+59. Reflection
+
+
+

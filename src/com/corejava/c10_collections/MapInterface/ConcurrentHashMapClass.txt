@@ -1,0 +1,359 @@
+CONCURRENTHASHMAP
+=================
+OVERVIEW
+--------
+• ConcurrentHashMap is a thread-safe Map implementation.
+• Designed for HIGH CONCURRENCY.
+• Provides thread safety without locking the entire map.
+• Package: java.util.concurrent
+• Preferred over Hashtable for modern multithreaded applications.
+
+WHY NOT HASHTABLE?
+------------------
+• Hashtable is also thread-safe.
+• Every public method is synchronized.
+
+Example:
+public synchronized V put(...)
+public synchronized V get(...)
+
+Suppose:
+Thread-1 -> put()
+Thread-2 -> get()
+Thread-3 -> remove()
+
+Result:
+Thread-1 -> Running
+Thread-2 -> Waiting
+Thread-3 -> Waiting
+• Only one thread can access the Hashtable at a time.
+• Entire Hashtable object is locked.
+• Performance becomes poor when many threads access it.
+
+CONCURRENTHASHMAP SOLUTION
+--------------------------
+• Multiple threads can work simultaneously.
+• Does NOT lock the entire map.
+• Uses CAS + Bucket-Level Locking.
+• Better performance and scalability than Hashtable.
+
+INTERNAL STORAGE
+----------------
+• Similar to HashMap.
+
+TABLE (Buckets)
+0 -> null
+1 -> [Ram=80]
+2 -> null
+3 -> [Sita=90] -> [Arun=75]
+4 -> null
+
+NODE STRUCTURE
+--------------
+[ hash | key | value | next ]
+• hash  -> Hash value of key
+• key   -> Map key
+• value -> Mapped value
+• next  -> Collision chain
+
+COLLISION HANDLING
+------------------
+Example:
+Bucket 3
+[A] -> [B] -> [C]
+Heavy Collision:
+[A] -> [B] -> [C] -> [D]
+     -> [E] -> [F] -> [G] -> [H]
+Converts into Red-Black Tree:
+         D
+       /   \
+      B     F
+     / \   / \
+    A   C E   G
+               \
+                H
+• Same treeification logic as HashMap.
+
+NULL HANDLING
+-------------
+• Null Key   -> NOT Allowed
+• Null Value -> NOT Allowed
+Examples:
+map.put(null, 100);
+-> NullPointerException
+map.put("A", null);
+-> NullPointerException
+
+WHY NULL IS NOT ALLOWED?
+------------------------
+Suppose:
+map.get("A")
+returns:
+null
+We cannot determine whether:
+1. Key is absent
+OR
+2. Key exists with null value
+Therefore ConcurrentHashMap prohibits null keys and values.
+
+CAS (COMPARE AND SWAP)
+======================
+WHAT IS CAS?
+------------
+• CAS is a CPU-level atomic operation.
+• Used to update data without locking.
+• Very fast compared to synchronized blocks.
+
+Basic Idea:
+IF current value == expected value THEN update value
+ELSE fail and retry
+
+Pseudo Code:
+if(bucket == expectedValue)
+{
+    bucket = newNode;
+}
+else
+{
+    retry();
+}
+
+CAS EXAMPLE(at same time)
+----------
+Before:
+Bucket 3 -> null
+Thread-1:
+put("Ram", 80)
+Expected:
+Bucket 3 -> null
+Actual:
+Bucket 3 -> null
+✅ Match
+Insert succeeds.
+After:
+Bucket 3 -> [Ram]
+Now Thread-2:
+put("Sita", 90)
+Expected:
+Bucket 3 -> null
+Actual:
+Bucket 3 -> [Ram]
+❌ CAS Failed
+Thread-2 retries.
+
+BENEFITS OF CAS
+---------------
+• No locking required for simple updates.
+• Faster than synchronized blocks.
+• Reduces thread contention.
+• Improves scalability.
+
+HOW LOCKING HAPPENS?
+====================
+Java 8+ Strategy
+----------------
+Case 1: Empty Bucket
+• Uses CAS.
+• No lock required.
+
+Case 2: Non-Empty Bucket
+• Locks only that bucket.
+• Does NOT lock the entire map.
+
+Example:
+Bucket 1 -> Ram
+Bucket 7 -> Sita
+Bucket 12 -> Arun
+
+Thread-1 updates Bucket 1
+Thread-2 updates Bucket 7
+Thread-3 updates Bucket 12
+
+Result:
+Thread-1 -> Running
+Thread-2 -> Running
+Thread-3 -> Running
+All execute simultaneously.
+Example:
+synchronized(firstNodeOfBucket)
+{
+    modify bucket chain;
+}
+• Only the affected bucket is locked.
+
+HASHTABLE vs CONCURRENTHASHMAP
+==============================
+Hashtable
+----------
+• Entire Map Locked
+• One Big Lock
+• Low Concurrency
+• Slower Performance
+
+Visualization:
+LOCK
+ |
+ v
+------------------------
+| Entire Map Locked    |
+------------------------
+Thread-1 -> Running
+Thread-2 -> Waiting
+Thread-3 -> Waiting
+
+ConcurrentHashMap
+-----------------
+• Bucket-Level Locking
+• CAS for Empty Buckets
+• High Concurrency
+• Better Performance
+
+Visualization:
+
+Bucket-1 Lock
+Bucket-7 Lock
+Bucket-12 Lock
+
+Thread-1 -> Running
+Thread-2 -> Running
+Thread-3 -> Running
+
+ITERATOR
+========
+Hashtable
+----------
+• Fail-Fast
+• May throw ConcurrentModificationException
+
+ConcurrentHashMap
+-----------------
+• Weakly Consistent
+• Does NOT throw ConcurrentModificationException
+
+Example:
+for(String k : map.keySet())
+{
+    map.put("X", 100);
+}
+
+Hashtable:
+• Exception can occur
+
+ConcurrentHashMap:
+• No exception
+
+READ OPERATIONS
+---------------
+• get() is usually lock-free.
+• Multiple threads can read simultaneously.
+• Very high performance for reads.
+
+COMMON METHODS
+--------------
+ADD / UPDATE
+• put()
+• putAll()
+• putIfAbsent()
+• replace()
+• replaceAll()
+
+READ
+• get()
+• getOrDefault()
+• containsKey()
+• containsValue()
+• size()
+• isEmpty()
+
+REMOVE
+• remove()
+• clear()
+
+COMPUTATION
+• compute()
+• computeIfAbsent()
+• computeIfPresent()
+• merge()
+
+ITERATION
+• keySet()
+• values()
+• entrySet()
+• forEach()
+
+OTHER
+• equals()
+• hashCode()
+• toString()
+
+PERFORMANCE
+-----------
+• put()         -> O(1) Average
+• get()         -> O(1) Average
+• remove()      -> O(1) Average
+• containsKey() -> O(1) Average
+• containsValue()-> O(n)
+
+ADVANTAGES
+----------
+✓ Thread-safe
+✓ High Concurrency
+✓ Better Performance than Hashtable
+✓ CAS-based updates
+✓ Bucket-level locking
+✓ Lock-free reads in most cases
+✓ No ConcurrentModificationException during iteration
+
+DISADVANTAGES
+-------------
+✗ No null key
+✗ No null value
+✗ More complex internal implementation
+✗ Slightly more memory than HashMap
+
+WHEN TO USE
+-----------
+Use HashMap:
+• Single-threaded applications
+
+Use Hashtable:
+• Legacy code maintenance
+
+Use ConcurrentHashMap:
+• Modern multithreaded applications
+• Shared caches
+• Session data
+• Producer-Consumer systems
+• High-concurrency servers
+
+MEMORY TRICK
+============
+HashMap
+-------
+• No Lock
+
+Hashtable
+---------
+• One BIG Lock
+• Entire Map Locked
+
+ConcurrentHashMap
+-----------------
+• CAS
+• Many Small Locks
+• Bucket-Level Locking
+
+INTERNAL MEMORY PICTURE
+-----------------------
+ConcurrentHashMap
+        |
+        v
+TABLE (Buckets)
+0 -> null
+1 -> [Ram=80]
+2 -> null
+3 -> [Sita=90]
+       |
+       v
+    [Arun=75]
+4 -> null

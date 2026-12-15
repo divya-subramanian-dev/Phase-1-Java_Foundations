@@ -1,0 +1,35 @@
+HIERARACHY OF EXCEPTION HANDLING:-
+ Object -> every class extends object class
+
+ |
+ |
+ Throwable -> this is root class of Exception
+
+ |
+ |
+
+ 1. errors - this condition is not able to handle the code it cause error
+ 2. Exceptions - errors that are possible to handle are Exceptions
+
+ |
+ |
+ Types of errors:-
+ virtualmachineerror
+ threaderror
+
+ |
+ |
+
+ Types of Exception:-
+ 1. Unchecked Exception - compiler not force to handle this expection but this also good to handle 
+ 2. Checked Exception - compiler forced to handle this exception 
+
+ Types of Unchecked Exception/Runtime Exceptions:-
+ - Arithmetic 
+ - NUllpointer 
+
+ Types of Checked Exception:-
+ - SQLException
+ - IOException
+ 
+ Any name that ends with "Able" are mostly interface but only one that ends with able is class i.e.,Throwable

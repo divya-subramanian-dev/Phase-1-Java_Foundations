@@ -1,0 +1,280 @@
+COPYONWRITEARRAYSET
+==================
+OVERVIEW
+--------
+• CopyOnWriteArraySet is a thread-safe Set implementation.
+• Package: java.util.concurrent
+• Introduced in Java 5.
+• Best for READ-HEAVY applications.
+• Internally built on top of CopyOnWriteArrayList.
+
+Internal Relationship:
+
+CopyOnWriteArraySet
+         |
+         v
+CopyOnWriteArrayList
+         |
+         v
+Array
+
+CLASS HIERARCHY
+---------------
+Object
+  |
+AbstractSet<E>
+  |
+CopyOnWriteArraySet<E>
+
+Implements:
+• Set
+• Collection
+• Iterable
+• Serializable
+
+INTERNAL STORAGE
+----------------
+• Uses an Array internally.
+• Every write operation creates a NEW array.
+• No hashing.
+• No buckets.
+• No linked list.
+• No tree.
+
+Example:
+[A, B, C]
+Stored internally as:
+Index 0 -> A
+Index 1 -> B
+Index 2 -> C
+
+NODE STRUCTURE
+--------------
+None
+Unlike HashSet:
+[hash | key | value | next]
+CopyOnWriteArraySet stores elements directly in an array.
+
+HOW add() WORKS
+---------------
+Suppose:
+set = [A, B, C]
+Now:
+set.add("D")
+Step 1:
+Check whether D already exists.
+Step 2:
+Create a completely new array.
+Old Array:
+[A, B, C]
+New Array:
+[A, B, C, D]
+Step 3:
+Replace old array reference with new array.
+
+Result:
+[A, B, C, D]
+This is called:
+COPY ON WRITE
+
+HOW remove() WORKS
+------------------
+Suppose:
+[A, B, C, D]
+remove("B")
+Creates new array:
+[A, C, D]
+Old array discarded.
+Again:
+Copy On Write
+
+WHY "COPY ON WRITE"?
+--------------------
+Because every modification creates a new copy of the array.
+Operations causing copy:
+• add()
+• remove()
+• clear()
+• addAll()
+• removeAll()
+• retainAll()
+
+READ OPERATIONS
+---------------
+• contains()
+• iterator()
+• forEach()
+• size()
+• isEmpty()
+These do NOT create copies.
+They simply read the current array.
+This is why reads are extremely fast.
+
+THREAD SAFETY
+-------------
+Suppose:
+Current Array:
+[A, B, C]
+
+Thread-1:
+Iterator starts reading.
+Thread-2:
+set.add("D")
+Thread-2 creates:
+[A, B, C, D]
+Thread-1 still uses:
+[A, B, C]
+No conflict.
+No locking problems.
+No ConcurrentModificationException.
+
+SNAPSHOT ITERATOR
+-----------------
+Iterator works on a SNAPSHOT.
+Example:
+set = [A, B, C]
+Iterator starts.
+Meanwhile:
+set.add("D");
+Iterator still sees:
+[A, B, C]
+New element D is NOT visible to that iterator.
+New iterator sees:
+[A, B, C, D]
+This is called:
+Snapshot Iteration
+
+CONCURRENTMODIFICATIONEXCEPTION
+------------------------------
+HashSet:
+for(String s : set)
+{
+    set.add("X");
+}
+May throw:
+ConcurrentModificationException
+CopyOnWriteArraySet:
+for(String s : set)
+{
+    set.add("X");
+}
+No exception.
+Because iterator uses snapshot data.
+
+NULL HANDLING
+-------------
+Allows one null element.
+Example:
+set.add(null);
+Valid.
+Since Set does not allow duplicates:
+Only one null is possible.
+
+DUPLICATE ELEMENTS
+------------------
+Set rules still apply.
+Example:
+set.add("A")
+set.add("A");
+Result:
+[A]
+Duplicate not added.
+
+HOW DUPLICATE CHECK WORKS
+-------------------------
+Since data is stored in an array:
+contains() check is performed.
+Example:
+[A, B, C]
+add("B")
+Array scan:
+A -> Not Match
+B -> Match
+Element already exists. Not inserted.
+
+PERFORMANCE
+-----------
+contains() -> O(n)
+add()      -> O(n)
+remove()   -> O(n)
+
+MEMORY USAGE
+------------
+Suppose:
+Current Array: [A, B, C]
+During insertion: [A, B, C] + [A, B, C, D]
+Temporarily two arrays exist.
+Therefore:
+• More memory consumption.
+• Expensive write operations.
+
+ADVANTAGES
+----------
+✓ Thread-safe
+✓ No ConcurrentModificationException
+✓ Lock-free iteration
+✓ Snapshot iterator
+✓ Very fast reads
+✓ Simple concurrency model
+
+DISADVANTAGES
+-------------
+✗ Expensive add()
+✗ Expensive remove()
+✗ Creates new array for each modification
+✗ More memory usage
+✗ Not suitable for frequent writes
+
+WHEN TO USE
+-----------
+Use CopyOnWriteArraySet when:
+• Reads are very frequent.
+• Writes are very rare.
+• Many threads iterate simultaneously.
+
+Good Examples:
+• Application listeners
+• Event listeners
+• Configuration readers
+• Observer pattern
+• Subscription lists
+• Plugin registries
+
+Example:
+Registered Users:
+[A, B, C, D, E]
+Thousands of reads.
+Occasional:
+add("F")
+Perfect use case.
+
+WHEN NOT TO USE
+---------------
+Avoid when:
+• Frequent insertions
+• Frequent deletions
+• Large datasets
+
+Example:
+Chat Messages
+Order Processing
+Bank Transactions
+
+HASHSET vs COPYONWRITEARRAYSET
+------------------------------
+HashSet
+-------
+Internal Storage: HashMap - buckets
+Thread-safe? - Yes
+add() - O(1)
+contains()- O(1)
+Iterator - Fail fast
+
+CopyOnWriteArraySet
+-------------------
+Internal Storage: Array
+Thread-safe? - Yes
+add() - O(n)
+contains()- O(n)
+Iterator - Snapshot / Fail-Safe
+

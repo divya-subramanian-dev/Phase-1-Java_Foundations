@@ -1,0 +1,24 @@
+PACKAGE:- 
+Package is a namespace that organizes a set of related classes and interfaces. 
+Conceptually you can think of packages as being similar to different folders on your 
+computer. You might keep HTML pages in one folder, images in another, and scripts or applications in yet another.
+
+Whatever class use that belongs to a packages 
+EX: import java.lang.System
+here java is one folder,lang is subfolder inside java folder and System is a class file
+if want to use this inbuild class we want to import in our class like
+- import packagename.classname
+
+LIBRARY:-
+library means when we want to right full code , we just import the code that written by others .
+we just import their package we use that code.
+EX: In mvn repository have lot of libraried we can use it , if want to connect our code with
+mango DB then search mangodb-driver it shows that libray as org.mangodb -likewise present ok 
+we can import that package in our code to use it 
+
+NAMING CONVENTION OF PACKAGE :-
+- package name should be unique because others use our code as library by importing 
+- use our domain name in reverse EX: company name is tessolve.com we use com.tessolve.calc as package name
+Ex:
+package reverse_domain_name.projectname 
+package org.tessolve.calculator

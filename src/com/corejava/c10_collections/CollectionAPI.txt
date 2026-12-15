@@ -1,0 +1,198 @@
+================================================= COLLECTION API/FRAMEWORK =================================================
+
+COLLECTION  -> it is a interface
+COLLECTIONS -> it is a class
+
+COLLECTIONS FRAMEWORK PURPOSE:-
+-> Data can come from any resource (DB, API, file, user input)
+-> We store that data in a data structure given by the framework (List, Set, Map, Queue)
+-> We choose the interface and class based on our requirement
+-> We do operations using the methods of that interface or class (add, remove, sort, search etc.)
+-> Then we display or send the result to any resource based on requirement
+-> It gives ready-made, tested and optimized data structures, so we do not write them from scratch
+
+============================== HIERARCHY OF COLLECTION API- 1 ============================== 
+
+Iterable (itf)
+  └─ Collection (itf)
+       ├─ List (itf)
+       │    ├─ ArrayList (cl)
+       │    ├─ LinkedList (cl)              also implements Deque
+       │    └─ Vector (cl)
+       │         └─ Stack (cl)              Stack extends Vector
+       │
+       ├─ Queue (itf)
+       │    ├─ PriorityQueue (cl)
+       │    ├─ BlockingQueue (itf)
+       │    │    ├─ LinkedBlockingQueue (cl)
+       │    │    ├─ ArrayBlockingQueue (cl)
+       │    │    └─ PriorityBlockingQueue (cl)
+       │    └─ Deque (itf)
+       │         ├─ LinkedList (cl)         also implements List
+       │         ├─ ArrayDeque (cl)
+       │         ├─ ConcurrentLinkedDeque (cl)
+       │         └─ BlockingDeque (itf)     also extends BlockingQueue
+       │              └─ LinkedBlockingDeque (cl)
+       │
+       └─ Set (itf)
+            ├─ HashSet (cl)
+            │    └─ LinkedHashSet (cl)      LinkedHashSet extends HashSet
+            └─ SortedSet (itf)
+                 └─ TreeSet (cl)            through NavigableSet
+
+
+============================== HIERARCHY OF COLLECTION API- 2 ============================== 
+
+Map (itf)                                   Map does NOT extend Collection or Iterable
+  ├─ HashMap (cl)
+  |      └─ LinkedHashMap (cl)      LinkedHashMap extends HashMap
+  └─ SortedMap (itf)
+       └─ TreeMap (cl)                      through NavigableMap
+
+
+QUEUE INTERFACE:-
+QUEUE:-
+-> Queue stores data in FIFO order (First In First Out). The element added first is removed first
+   Real life example: people standing in a ticket line. The first person in the line gets the ticket first
+-> Queue has 2 ends: FRONT (head) and REAR (tail). Elements are added at the REAR and removed from the FRONT
+-> It prints as a list within square brackets [2,3,4,5]. The FIRST element in the print is the FRONT of the queue
+-> Queue is an INTERFACE, so we cannot create an object of it directly. We need a class that implements it
+   ex: Queue<String> q = new LinkedList<>();
+   ex: Queue<String> q = new ArrayDeque<>();
+   ex: Queue<String> q = new PriorityQueue<>();
+-> Queue extends Collection interface. (Collection extends Iterable)
+   So all Collection methods also work in Queue: size(), isEmpty(), contains(), clear(), iterator(), forEach(), stream(), addAll(), removeIf() etc.
+-> Deque interface extends Queue interface. So Deque is a type of Queue
+-> Classes that implement Queue:
+   LinkedList                              -> doubly linked list, FIFO, allows null (also implements List and Deque)
+   ArrayDeque                              -> resizable circular array, FIFO, no null, fastest for normal queue work (implements Deque)
+   PriorityQueue                           -> binary heap (array), NOT FIFO. Removes by priority (smallest first), no null
+   ConcurrentLinkedQueue                   -> thread-safe, non-blocking, FIFO (for multi threads)
+   LinkedBlockingQueue, ArrayBlockingQueue -> thread-safe, blocking (put() and take() methods), can have a fixed capacity
+   PriorityBlockingQueue                   -> thread-safe version of PriorityQueue
+-> Mention the datatype while creating the object (generics), otherwise data is treated as Object type
+   ex: Queue<Integer> q = new LinkedList<Integer>();
+-> Must import java.util.Queue and the class we use (java.util.LinkedList, java.util.ArrayDeque etc.)
+-> We can directly print the object: System.out.println(q);
+-> It allows duplicate elements
+-> Null: LinkedList allows null. ArrayDeque and PriorityQueue do NOT allow null (NullPointerException).
+   Avoid null in queues, because poll() and peek() return null to say "queue is empty"
+-> No index methods: Queue has no get(index), set(index, e), add(index, e), remove(index), indexOf()
+   They are available only when the reference is LinkedList or List (not Queue)
+-> It is NOT thread-safe (LinkedList, ArrayDeque, PriorityQueue)
+
+QUEUE METHODS:-
+-> Queue has 6 own methods. Every operation has 2 forms:
+   Form 1 -> throws an exception if the operation fails
+   Form 2 -> returns a special value (null or false) if the operation fails
+
+   | Operation         | Form 1 (throws exception) | Form 2 (returns null / false) |
+   | Insert at rear    | add(e)                    | offer(e)                      |
+   | Remove from front | remove()                  | poll()                        |
+   | Read the front    | element()                 | peek()                        |
+
+   add(e)       -> adds element at the REAR. Returns true. Throws IllegalStateException only if a capacity-limited queue is full
+   offer(e)     -> adds element at the REAR. Returns true if added, false if it cannot be added (preferred way)
+   remove()     -> removes the FRONT element and returns it. Throws NoSuchElementException if queue is empty
+   poll()       -> removes the FRONT element and returns it. Returns null if queue is empty
+   element()    -> returns the FRONT element without removing. Throws NoSuchElementException if queue is empty
+   peek()       -> returns the FRONT element without removing. Returns null if queue is empty
+
+-> Other methods come from Collection:
+   remove(Object) -> removes the first occurrence of the given element (this is different from remove() without argument)
+   contains(e), size(), isEmpty(), clear(), addAll(), removeAll(), retainAll(), toArray(), iterator(), forEach(), stream() etc.
+-> BlockingQueue (sub interface) also has put(e) and take(). They WAIT when the queue is full or empty (used in multi threads)
+
+INTERNAL STORAGE:-
+-> It depends on the class used
+
+-> LinkedList as Queue:
+   Stores data in nodes [ prev | data | next ] and keeps first (head) and last (tail) references
+   add / offer  -> creates a new node at the tail. No resizing, no shifting
+   poll / remove -> removes the head node. No shifting
+   EX: Queue<String> q = new LinkedList<>();
+   q.add("A");  q.add("B");  q.add("C");
+
+   null <- [ null | A | next ] <-> [ prev | B | next ] <-> [ prev | C | null ] -> null
+             ^ front (head)                                          ^ rear (tail)
+
+-> ArrayDeque as Queue:
+   Stores data in a normal array, used as a CIRCULAR array with 2 positions: head and tail
+   Default capacity is 16. When full, the array grows and the elements are copied to the new array
+   add / offer  -> element is placed at tail and tail moves one step forward. No shifting
+   poll / remove -> element at head is taken and head moves one step forward. No shifting
+   EX: Queue<String> q = new ArrayDeque<>();
+   q.add("A");  q.add("B");  q.add("C");
+
+   Index:  0    1    2    3    4   ...
+          [ A ][ B ][ C ][ - ][ - ]
+            ^ front (head)    ^ rear (tail moves here for next add)
+
+   q.poll();   -> A is removed, head moves to index 1
+   Index:  0    1    2    3    4   ...
+          [ - ][ B ][ C ][ - ][ - ]
+                 ^ front
+
+-> PriorityQueue (binary heap in an array):
+   Not FIFO. The element with the highest priority comes out first. By default the SMALLEST element is first (natural order)
+   For custom order give a Comparator: new PriorityQueue<>(Collections.reverseOrder())
+   Default capacity is 11. When full, it grows automatically
+   Only the FRONT (index 0) is sure to be the smallest. The rest is NOT sorted, so printing or looping does not show sorted order
+   EX: Queue<Integer> pq = new PriorityQueue<>();
+   pq.add(5);  pq.add(2);  pq.add(8);  pq.add(1);
+
+   Array:  [ 1 ][ 2 ][ 8 ][ 5 ]        System.out.println(pq) -> [1, 2, 8, 5]
+   pq.peek() -> 1
+   pq.poll() -> 1 (removed), next poll() -> 2, then 5, then 8   (sorted order only when we poll one by one)
+
+FIFO EXAMPLE:-
+   Queue<String> q = new ArrayDeque<>();
+   q.add("A");  q.add("B");  q.add("C");
+   System.out.println(q);          // [A, B, C]    FRONT = A, REAR = C
+   System.out.println(q.peek());   // A   (front, not removed)
+   System.out.println(q.poll());   // A   (front, removed)
+   System.out.println(q);          // [B, C]
+
+OPERATIONS (time):-
+-> ArrayDeque / LinkedList: add/offer -> O(1) (amortized for ArrayDeque), poll/remove -> O(1), peek/element -> O(1)
+-> PriorityQueue: add/offer -> O(log n), poll/remove -> O(log n), peek/element -> O(1)
+-> contains(), remove(Object) -> O(n), it checks element by element
+
+ITERATION:-
+-> for-each loop, iterator(), forEach() go from FRONT to REAR (for ArrayDeque and LinkedList)
+-> For PriorityQueue the iteration order is the heap array order, NOT sorted order
+-> No listIterator() in Queue interface (LinkedList has it because it is also a List)
+-> Iterators are fail-fast. Changing the queue while looping (not through the iterator) gives ConcurrentModificationException
+
+REAL TIME USES:-
+-> Print job waiting list (printer spooler)
+-> Customer support, ticket booking and call center waiting lines
+-> Task scheduling and thread pool task queue
+-> Message queues (producer and consumer)
+-> BFS (Breadth First Search) in graphs and trees
+-> CPU scheduling (round robin)
+-> PriorityQueue: task with highest priority first, shortest path (Dijkstra), top K largest or smallest elements
+
+ADVANTAGE:-
+-> Very easy to use for FIFO work (add, poll, peek)
+-> Add and remove are fast, O(1) in ArrayDeque and LinkedList
+-> Not fixed size, grows automatically
+-> No index methods, so the FIFO rule cannot be broken
+-> PriorityQueue gives the smallest or highest priority element in O(1) (peek) without sorting the whole data
+-> Many classes available for different needs (single thread, multi thread, priority, blocking)
+
+DISADVANTAGE:-
+-> No access by index. To read a middle element we must loop
+-> contains() and remove(Object) are O(n)
+-> Only the front is easy to read. Rear cannot be read with Queue methods (use Deque methods peekLast())
+-> ArrayDeque and PriorityQueue do not allow null
+-> ArrayDeque, LinkedList and PriorityQueue are not thread-safe
+-> PriorityQueue is not FIFO and its print order is not sorted, which confuses beginners
+
+NOTE:-
+-> Prefer offer / poll / peek when you do not want exceptions on an empty or full queue
+-> Use remove() / element() / add() when an empty or full queue should be treated as an error
+-> For a normal queue in single thread use ArrayDeque (fast). Use LinkedList only when null or List methods are also needed
+-> Queue methods add / offer work at the REAR and poll / remove / peek work at the FRONT. If we need both ends, use Deque
+-> Queue vs Stack: Queue adds and removes at DIFFERENT ends (FIFO). Stack adds and removes at the SAME end (LIFO)
+-> For multi threads use ConcurrentLinkedQueue or LinkedBlockingQueue

@@ -1,0 +1,374 @@
+CONCURRENTSKIPLISTSET
+=====================
+OVERVIEW
+--------
+• ConcurrentSkipListSet is a thread-safe Sorted Set implementation.
+• Package: java.util.concurrent
+• Introduced in Java 6.
+• Stores UNIQUE elements.
+• Maintains elements in NATURAL SORTED ORDER (or Comparator order).
+• Designed for HIGH CONCURRENCY.
+• Backed internally by ConcurrentSkipListMap.
+
+Internal Relation:
+ConcurrentSkipListSet
+          |
+          v
+ConcurrentSkipListMap
+          |
+          v
+Skip List
+
+CLASS HIERARCHY
+---------------
+Object
+  |
+AbstractCollection
+  |
+AbstractSet
+  |
+ConcurrentSkipListSet<E>
+
+Implements:
+• Set
+• SortedSet
+• NavigableSet
+• Collection
+• Iterable
+• Serializable
+
+INTERNAL STORAGE
+----------------
+• Uses a Skip List.
+• Does NOT use Hashing.
+• Does NOT use Buckets.
+• Does NOT use Red-Black Tree.
+• Maintains sorted order automatically.
+
+SKIP LIST
+=========
+A Skip List is a Linked List with multiple levels.
+
+Normal Linked List:
+10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70
+Searching 70:
+10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70
+Time Complexity: O(n)
+
+Skip List:
+Level 2:
+10 -----------> 50 -----------> 70
+Level 1:
+10 -----> 30 -----> 50 -----> 70
+Level 0:
+10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70
+Searching 70:
+10 -> 50 -> 70
+Time Complexity: O(log n)
+
+NODE STRUCTURE
+--------------
+Logical Representation:
+class Node
+{
+    E value;
+    Node right;
+    Node down;
+}
+Example:
+
+      [50]
+        |
+        v
+      [50]
+        |
+        v
+      [50]
+Same value can appear in multiple levels.
+
+HOW ELEMENTS ARE STORED
+-----------------------
+set.add(50);
+set.add(20);
+set.add(70);
+set.add(10);
+set.add(30);
+
+Internally:
+Level 2
+10 -------------> 50
+Level 1
+10 ----> 30 ----> 50 ----> 70
+Level 0
+10 -> 20 -> 30 -> 50 -> 70
+Output:
+[10, 20, 30, 50, 70]
+Always sorted.
+
+THREAD SAFETY
+=============
+• Fully thread-safe.
+• Multiple threads can read and write simultaneously.
+• Does NOT use one global lock.
+• Uses CAS (Compare-And-Swap) based lock-free algorithms.
+
+CAS (COMPARE AND SWAP)
+======================
+Basic Idea:
+IF actual value == expected value
+THEN update
+ELSE retry
+
+Example:
+Current List:
+10 -> 20 -> 40
+Thread-1:
+add(30)
+Expected: 20.next = 40
+Actual:20.next = 40
+✅ Match
+Insert:
+10 -> 20 -> 30 -> 40
+
+Now Thread-2:
+add(25)
+Expected: 20.next = 40
+Actual: 20.next = 30
+❌ CAS Failed
+Thread-2 retries with latest structure.
+This prevents data corruption without locking the entire structure.
+
+WHY IT IS THREAD-SAFE
+---------------------
+• Uses CAS operations.
+• No single global lock.
+• Multiple threads can update different areas simultaneously.
+• Reads are mostly lock-free.
+• Iterator is weakly consistent.
+
+NO GLOBAL LOCK
+--------------
+Thread-1 -> add(100)
+Thread-2 -> add(1000)
+Thread-3 -> remove(50)
+All can execute together.
+
+Unlike Hashtable:
+Thread-1 -> Running
+Thread-2 -> Waiting
+Thread-3 -> Waiting
+
+ConcurrentSkipListSet:
+Thread-1 -> Running
+Thread-2 -> Running
+Thread-3 -> Running
+
+NULL HANDLING
+-------------
+Null values are NOT allowed.
+Example:
+set.add(null);
+Throws: NullPointerException
+Reason: Sorting comparisons require actual values.
+
+DUPLICATES
+----------
+Set rules apply.
+Example:
+set.add(10);
+set.add(10);
+Result: [10]
+Duplicate ignored.
+
+CONSTRUCTORS
+============
+Default:
+ConcurrentSkipListSet<Integer> set = new ConcurrentSkipListSet<>();
+Using Comparator
+ConcurrentSkipListSet<Integer> set =new ConcurrentSkipListSet<>(Comparator.reverseOrder());
+From Collection:
+List<Integer> list = List.of(10,20,30);
+ConcurrentSkipListSet<Integer> set =new ConcurrentSkipListSet<>(list);
+
+COMMON METHODS
+==============
+ADD
+---
+• add()
+• addAll()
+READ
+----
+• contains()
+• first()
+• last()
+• higher()
+• lower()
+• ceiling()
+• floor()
+REMOVE
+------
+• remove()
+• clear()
+RANGE OPERATIONS
+----------------
+• headSet()
+• tailSet()
+• subSet()
+NAVIGATION
+----------
+• descendingSet()
+• descendingIterator()
+UTILITY
+-------
+• size()
+• isEmpty()
+• equals()
+• forEach()
+
+NAVIGABLE METHODS
+=================
+Set:
+[10,20,30,40,50]
+higher(30)
+→ 40
+lower(30)
+→ 20
+ceiling(25)
+→ 30
+floor(25)
+→ 20
+first()
+→ 10
+last()
+→ 50
+
+RANGE METHODS
+=============
+Set:
+[10,20,30,40,50,60]
+headSet(40)
+Output:
+[10,20,30]
+tailSet(40)
+Output:
+[40,50,60]
+subSet(20,50)
+Output:
+[20,30,40]
+
+ITERATOR
+========
+Weakly Consistent Iterator
+Example:
+for(Integer n : set)
+{
+    set.add(100);
+}
+Result:
+• No ConcurrentModificationException
+• Iterator continues safely
+Iterator may:
+• See old data
+• See new data
+• See mixture of both
+But never fails.
+
+PERFORMANCE
+===========
+add()       → O(log n)
+remove()    → O(log n)
+contains()  → O(log n)
+higher()    → O(log n)
+lower()     → O(log n)
+ceiling()   → O(log n)
+floor()     → O(log n)
+first()     → O(1)
+last()      → O(log n)
+
+REAL-TIME USE CASES
+===================
+• Real-time Leaderboards
+• Stock Market Price Tracking
+• Event Scheduling Systems
+• Time-based Indexes
+• Multi-threaded Sorted Cache
+• Ranking Systems
+• Task Scheduling Systems
+
+ADVANTAGES
+=========
+✓ Thread-safe
+✓ Sorted order maintained automatically
+✓ High concurrency
+✓ No global lock
+✓ CAS-based updates
+✓ Weakly consistent iterator
+✓ No ConcurrentModificationException
+✓ NavigableSet operations available
+
+DISADVANTAGES
+=============
+✗ Slower than HashSet
+✗ More memory than TreeSet
+✗ More complex implementation
+✗ No null elements
+✗ O(log n) operations instead of O(1)
+
+HASHSET vs TREESET vs CONCURRENTSKIPLISTSET
+===========================================
+HashSet
+--------
+Internal:HashMap
+Order:No
+Thread-safe:No
+Search:O(1)
+
+LinkedHashSet
+-------------
+Internal:LinkedHashMap
+Order:Insertion Order
+Thread-safe:No
+Search:O(1)
+
+TreeSet
+-------
+Internal:Red-Black Tree
+Order:Sorted
+Thread-safe:No
+Search:O(log n)
+
+ConcurrentSkipListSet
+---------------------
+Internal:Skip List
+Order:Sorted
+Thread-safe:Yes
+Search:O(log n)
+
+MEMORY TRICK
+============
+HashSet
+--------
+HashMap
++
+Hashing
+
+LinkedHashSet
+-------------
+LinkedHashMap
++
+Doubly Linked List
+
+TreeSet
+--------
+TreeMap
++
+Red-Black Tree
+
+ConcurrentSkipListSet
+---------------------
+Skip List
++
+CAS
++
+Lock-Free Concurrency
+

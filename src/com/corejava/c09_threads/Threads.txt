@@ -1,0 +1,24 @@
+================================ THREADS ================================ 
+hardware:-
+-> it have cpu , ram 
+-> cpu use to execute the task
+-> ram use to store data temporarily
+
+|
+|
+
+OS:-
+it used to create software work in it
+
+|
+|
+
+software:-
+multitasking 
+-> In OS have lot of softwares, each software executes at same time is called multitasking
+-> OS maintains time sharing means each software have separare time to execute parallely one by one in multitasking.
+Threads 
+-> In one software, split it as more task
+-> EX: in text editor, while enter ABC it shows suggesion at same time it shows error so in one software have lot of small small task
+i.e., called Threads,each thread do their work parallely in one software
+-> we can create our own thread to execute our task

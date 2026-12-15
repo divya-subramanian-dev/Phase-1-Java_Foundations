@@ -1,0 +1,26 @@
+STATES OF THREAD:-
+
+New state:-
+-> when create new thread using - thread t1 = new thread() that is in new state
+
+Runnable state:-
+-> when call start() methods using - t1.start() - that goes to runnable state
+
+Running state:-
+-> when cpu is ready to execute this thread based on scheduler assigned timing execute run() methods in code
+
+Waiting/Blocking state:-
+-> when thread want to wait for some time use t1.sleep(10) method or t1.wait(5) method 
+-> when we use wait() method definitely want to restart that thread using notify() method - t1.notify()
+
+Runnable state:-
+-> when call t1.notify() method always it goes to runnable state not to running state
+
+Runining state:-
+-> when call notify() it goes to runnable state
+-> runnablle to running state execute run() method
+
+Dead state:-
+-> when want to stop execution inbetween execution of run() method use stop() method - it goes to dead state
+-> Also stop execution at runnable state by calling stop() method 
+-> Even if we didnt call stop() method, After completeing run() method execution it goes to dead state

@@ -1,0 +1,112 @@
+PUBLIC ACCESS MODIFIER:-
+if want to access the class members from anywhere then we can use public access modifier.
+EX:
+public class AccessModifier 
+{
+    public static void main(String a[])
+    {
+        Dog dog = new Dog();
+        System.out.println(dog.age); // This line will cause a compilation error because  dog is in different package and age is default in Dog class 
+
+        Cat cat = new Cat();
+        System.out.println(cat.age);
+    }
+}
+Here Dog class is in different package and Cat class is in same package.
+if want to access the class memembers of cat class from AccessModifier class then we can access it because both classes are in same package 
+but if want to access the class members of Dog class from AccessModifier class then we can't access it because both classes are in different packages.
+In this case we can use public access modifier to access the class members of Dog class from AccessModifier class.
+
+PRIVATE ACCESS MODIFIER:-
+if want to access the class members from same class then we can use private access modifier.
+We can't access the class members from other classes even if they are in same package or different packages.
+EX:
+public class AccessModifier 
+{
+    public static void main(String a[])
+    {
+        Dog dog = new Dog();
+        System.out.println(dog.age);
+
+        Cat cat = new Cat();
+        System.out.println(cat.age);
+        System.out.println(cat.breed); // This line will cause a compilation error because 'breed' is private in Cat class
+    }
+}
+Here Cat class is in same package and Dog class is in different package.
+if want to access the class members of cat class from AccessModifier class then we can access it because both classes are in same package
+but see while accessing class memebr of cat class "breed" it show error because "breed" is private in cat class and 
+we can't access the private members of class from other classes even if they are in same package or different packages.
+
+DEFAULT ACCESS MODIFIER:-
+if want to access the class members from same package then we can use default access modifier.
+EX:
+public class AccessModifier 
+{
+    public static void main(String a[])
+    {
+        Dog dog = new Dog();
+        System.out.println(dog.age); // make it as public to access it from different package
+
+        Cat cat = new Cat();
+        System.out.println(cat.age); // default access modifier, accessible within the same package
+        //System.out.println(cat.breed); // This line will cause a compilation error because 'breed' is private in Cat class
+    }
+}
+Here System.out.println(cat.age); is accessible because both classes are in same package and age is default in cat class.
+
+
+PROTECTED ACCESS MODIFIER:-
+if want to access the class members from same package and different package of sub class then we can use protected access
+Ex:
+class TinyDog extends Dog
+{
+    public void abc()
+    {
+        System.out.println("color of dog is : " + color);
+    }
+}
+public class AccessModifier 
+{
+    public static void main(String a[])
+    {
+        Dog dog = new Dog();
+        System.out.println(dog.age); // make it as public to access it from different package
+
+        Cat cat = new Cat();
+        System.out.println(cat.age); // default access modifier, accessible within the same package
+        //System.out.println(cat.breed); // This line will cause a compilation error because 'breed' is private in Cat class
+    }
+}
+Here Dog class is in different package and color is protected in Dog class but it can be accessed from TinyDog class 
+because TinyDog class is sub class of Dog class and both classes are in different packages.
+Ex:
+class Launch
+{
+    public void abc()
+    {
+        Dog dog = new Dog();
+        System.out.println("color of dog is : " + dog.color);
+    }
+}
+public class Dog 
+{
+    public int age = 5;
+    String breed = "Golden Retriever";
+    protected String color = "Golden";
+}
+Here in same package of Dog class we can access the color because protected members are accessible within the same package and also in different package of sub class.
+
+WHERE TO  USE SPECIFIC MODIFIER:-
+
+CLASS:-
+- make a class public modifier
+- In one file , only one class should be public , other should be other modifier
+
+VARIABLES:-
+- instance variables should be private
+
+METHODS:-
+- it should be public
+- use protected when it should only access within sub class
+- avoid default modifier

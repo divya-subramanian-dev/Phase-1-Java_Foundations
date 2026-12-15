@@ -1,0 +1,36 @@
+JVM - JAVA VIRTUAL MACHINE :-
+
+PLATFORM INDEPENDENT :-
+platform independent means it execute our java code in any machine and any OS
+machine means any hardware ex - laptop ,mobile ,tab 
+OS means linus, windows, macos execute
+
+IN JAVA WHAT IS PLATFORM INDEPENDENT :-
+Java code itlself not able to execute in any platform
+1st write java code in your platform , compile the code by your java compiler that
+generate a byte code (code.class) that byte code is platform independent.
+that bytecode execute in any platform
+
+COMPILE TIME PROCESS :-
+HOW BYTECODE IS PLATFORM INDEPENDENT :-
+Install JVM is different platforms , for each platform have seperate JVM to install 
+in that JVM machine we execute bytecode
+this is called write once run anywhere.
+
+RUN TIME PROCESS :-
+JUST IN TIME COMPILER :-
+Inside JVM machine have JIT that converts byte code into machine code(binary values understnad by computer) in runtime 
+
+JRE - JAVA RUNTIME ENVIRONMENT :-
+JRE is a environment or tool to run the byte code 
+inside JRE only JVM present and also have lot of java inbuilt libraries 
+inbuilt libraries - it also a class , methods but these are regularly used java methods,class so these are present in JRE to use anytime by import it .
+have java related classes that we import in our own code and use it our code that is called libraries.
+
+JDK - JAVA DEVELOPMENT KIT :-
+Inside JDK have JRE along with have libraries of java
+we usually install JDK to execute a java code based on platform right but we dont need JDK , we only enough JRE to run the java code 
+but everytime we install full package of jave as JDK 
+
+ARCHITECTURE :-
+Java code(developer write) -> compiler(convert to bytecode) -> Byte code -> JVM(execute byte code) -> JIT(byte code to machine code) -> machine code

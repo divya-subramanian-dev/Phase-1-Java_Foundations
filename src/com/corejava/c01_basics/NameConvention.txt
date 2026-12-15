@@ -1,0 +1,14 @@
+NAMING CONVENTIONS:-
+
+use camel case - showMyMarks
+snake case - show_my_marks (other launguagr use)
+
+SINGLE WORDS NAMES:-
+CLASS, INTERFACE - captialize EX: Data
+FIELD, METHODS - small letters EX: data
+CONSTANTS - uppercase letters EX : DATA
+
+MULTIPLE WORDS:-
+CLASS, INTERFACE - captialize EX: MyData
+FIELD, METHODS - small letters EX: myData
+CONSTANTS - uppercase letters EX : MYDATA

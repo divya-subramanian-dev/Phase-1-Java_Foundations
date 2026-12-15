@@ -1,0 +1,31 @@
+TYPES OF STATEMENTS:-
+
+1. Normal Statements
+realtime case - when we walk with kids,kids run to restaurant that is normal
+2. Critical Statements
+realtime case - when we walk with kids ,kids run to roadways that is Critical
+EX 1:
+public static void main(String args[])
+{
+    int i = 9; -> normal stmt
+    int j = 18/i; -> critical stmt , incase i is 0 it shows exceptions "/ by zero" so need to handle this stmt
+    System.out.println(j);
+}
+EX 2: - write in critical stmt in separate block
+public static void main(String args[])
+{
+    int i = 9; -> normal stmt
+    int j =0 ;
+    try
+    {
+        int j = 18/i; -> critical stmt , dont stop stmt
+    }
+    catch(Exception e)
+    {
+        System.out.println("Something went wrong" + e);
+    }
+    System.out.println(j);
+    System.out.println("Bye");
+}
+
+
